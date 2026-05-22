@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentación — Equipo de Ventas Immuno Consultor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#F5C518;--gold2:#FF9500;--dark:#0A0A0A;--dark2:#0D0D0D;--card:#161616;--card2:#1E1E1E;
+    --text:#F2F2F2;--muted:#9a9a9a;--border:#2a2a2a;--wa:#25D366;
+    --blue:#3B82F6;--purple:#A78BFA;--amber:#FFB020;--orange:#FF9500;--green:#34C759;--gray:#777;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:'Inter',sans-serif;background:#000;color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden}
+  .gold{color:var(--gold)} .wa-c{color:var(--wa)}
+  .grad{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+  .deck{height:100vh;width:100vw;position:relative}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;padding:6vh 7vw;text-align:center;
+    background:radial-gradient(circle at 50% 0%,rgba(245,197,24,0.07),transparent 55%),linear-gradient(180deg,#0A0A0A,#0D0D0D)}
+  .slide.on{display:flex;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .eyebrow{color:var(--gold);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+  h1{font-size:clamp(34px,6vw,68px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,4.5vw,50px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-bottom:16px}
+  .sub{font-size:clamp(16px,2.2vw,22px);color:var(--muted);max-width:760px;margin-top:18px;line-height:1.5}
+
+  .logo{width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-weight:900;color:#000;font-size:30px;margin-bottom:28px;box-shadow:0 10px 36px rgba(245,197,24,.35)}
+
+  /* comisiones */
+  .ccards{display:flex;gap:20px;margin-top:36px;flex-wrap:wrap;justify-content:center}
+  .cc{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px 34px;min-width:200px}
+  .cc.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(245,197,24,.08),var(--card))}
+  .cc .t{font-size:16px;font-weight:700;color:var(--muted)}
+  .cc .a{font-size:54px;font-weight:900;line-height:1;margin:10px 0 4px}
+  .cc .p{font-size:13px;color:var(--muted)}
+  .cc .tag{display:inline-block;background:var(--gold);color:#000;font-size:11px;font-weight:800;padding:3px 12px;border-radius:100px;margin-bottom:10px;text-transform:uppercase}
+
+  /* escenarios */
+  .scen{display:flex;gap:18px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+  .sc{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px 30px;min-width:200px}
+  .sc.mid{border-color:var(--gold);transform:scale(1.06);background:linear-gradient(180deg,rgba(245,197,24,.08),var(--card))}
+  .sc .lv{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .sc.mid .lv{color:var(--gold)}
+  .sc .big{font-size:42px;font-weight:900;margin:6px 0}
+  .sc .mo{font-size:13px;color:var(--muted)}
+
+  /* etiquetas list */
+  .labs{display:grid;gap:12px;margin-top:30px;max-width:620px;width:100%;text-align:left}
+  .lab{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 20px}
+  .lab .ch{width:16px;height:16px;border-radius:50%;flex-shrink:0}
+  .lab .n{font-weight:800;font-size:16px;min-width:150px}
+  .lab .d{color:var(--muted);font-size:14px}
+  .c-blue{background:var(--blue)}.c-purple{background:var(--purple)}.c-amber{background:var(--amber)}
+  .c-orange{background:var(--orange)}.c-green{background:var(--green)}.c-gray{background:var(--gray)}
+
+  /* steps */
+  .flow{display:grid;gap:11px;margin-top:28px;max-width:680px;width:100%;text-align:left}
+  .stp{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px 20px}
+  .stp .sn{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
+  .stp .tx{font-size:16px}
+
+  .bullets{margin-top:30px;max-width:640px;width:100%;text-align:left;display:grid;gap:14px}
+  .bl{display:flex;gap:14px;align-items:flex-start;font-size:19px}
+  .bl .ic{color:var(--gold);font-weight:900;flex-shrink:0}
+
+  .quote{font-size:clamp(24px,3.6vw,40px);font-weight:800;line-height:1.3;max-width:840px}
+
+  /* nav */
+  .nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;z-index:20}
+  .nav button{background:var(--card);border:1px solid var(--border);color:var(--text);width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer;transition:.15s}
+  .nav button:hover{border-color:var(--gold);color:var(--gold)}
+  .nav .count{font-size:13px;color:var(--muted);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+  .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:20;transition:width .3s}
+  .hint{position:fixed;bottom:26px;right:24px;font-size:11px;color:#555;z-index:20}
+  .pageno{position:fixed;top:18px;right:24px;font-size:12px;color:var(--muted);z-index:20}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+<div class="pageno" id="pageno">1 / 14</div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 PORTADA -->
+  <section class="slide on">
+    <div class="logo">IC</div>
+    <div class="eyebrow">Immuno Consultor</div>
+    <h1>Bienvenida al<br><span class="grad">equipo de ventas</span></h1>
+    <p class="sub">Tu rol, cuánto puedes ganar y cómo vas a trabajar. Todo en pocos minutos.</p>
+  </section>
+
+  <!-- 2 TU ROL -->
+  <section class="slide">
+    <div class="eyebrow">Tu rol</div>
+    <h2>Tú eres quien <span class="grad">cierra las ventas</span></h2>
+    <p class="sub">Manejas los celulares de la flota, atiendes a los clientes que escriben por WhatsApp, les das seguimiento y cierras la venta. Mientras más cierras, más ganas.</p>
+  </section>
+
+  <!-- 3 COMISIONES -->
+  <section class="slide">
+    <div class="eyebrow">Lo que ganas por venta</div>
+    <h2>Tu comisión es clara</h2>
+    <div class="ccards">
+      <div class="cc"><div class="t">Immunocal / Platinum / Sport</div><div class="a grad">$200</div><div class="p">por caja</div></div>
+      <div class="cc"><div class="t">Paquete Dúo</div><div class="a grad">$400</div><div class="p">Platinum + Immunocal</div></div>
+      <div class="cc hot"><span class="tag">★ La que más paga</span><div class="t">Paquete Triada</div><div class="a grad">$500</div><div class="p">por paquete</div></div>
+      <div class="cc"><div class="t">Productos adicionales</div><div class="a grad">$100</div><div class="p">Booster, Omega, Optimizer, Knutric+, Multi+, Magistral</div></div>
+    </div>
+    <p class="sub">Los paquetes pagan más: <b class="gold">Dúo $400</b>, <b class="gold">Triada $500</b>. Y cada adicional que sumas son <b class="gold">$100 extra</b>.</p>
+  </section>
+
+  <!-- 4 SIN TECHO -->
+  <section class="slide">
+    <div class="eyebrow">Lo mejor</div>
+    <h2 class="quote">No hay tope. <span class="grad">Tu esfuerzo decide tu sueldo.</span></h2>
+    <p class="sub">Cada conversación que conviertes en venta es dinero directo a tu bolsillo.</p>
+  </section>
+
+  <!-- 5 ESCENARIOS -->
+  <section class="slide">
+    <div class="eyebrow">Cuánto puedes ganar al mes</div>
+    <h2>Tres escenarios reales</h2>
+    <div class="scen">
+      <div class="sc"><div class="lv">Arranque</div><div class="big grad">$8,500</div><div class="mo">20 cajas · 10 platinum · 5 triadas</div></div>
+      <div class="sc mid"><div class="lv">★ Sólido</div><div class="big grad">$19,500</div><div class="mo">40 cajas · 20 platinum · 15 triadas</div></div>
+      <div class="sc"><div class="lv">Fuerte</div><div class="big grad">$33,000</div><div class="mo">60 cajas · 30 platinum · 30 triadas</div></div>
+    </div>
+    <p class="sub">Montos en RD$ al mes. Alcanzables según tu ritmo de cierre.</p>
+  </section>
+
+  <!-- 6 META -->
+  <section class="slide">
+    <div class="eyebrow">Pon tu meta</div>
+    <h2>¿Cuánto quieres ganar?</h2>
+    <div class="bullets" style="font-size:21px">
+      <div class="bl"><span class="ic">→</span><span><b class="gold">$15,000/mes</b> = 75 cajas o 30 triadas</span></div>
+      <div class="bl"><span class="ic">→</span><span><b class="gold">$25,000/mes</b> = 125 cajas o 50 triadas</span></div>
+      <div class="bl"><span class="ic">→</span><span><b class="gold">$40,000/mes</b> = 200 cajas o 80 triadas</span></div>
+    </div>
+    <p class="sub">Combinando cajas y triadas llegas con muchas menos ventas. La triada es tu mejor amiga.</p>
+  </section>
+
+  <!-- 7 SISTEMA INTRO -->
+  <section class="slide">
+    <div class="eyebrow">Cómo vas a trabajar</div>
+    <h2>Tu CRM es <span class="wa-c">WhatsApp</span></h2>
+    <p class="sub">Sin apps nuevas, sin formularios. Todo se maneja desde el mismo WhatsApp Business que ya usas. Solo hay que configurarlo una vez.</p>
+  </section>
+
+  <!-- 8 ETIQUETAS -->
+  <section class="slide">
+    <div class="eyebrow">Paso 1 — Las etiquetas</div>
+    <h2>Cada chat lleva un color</h2>
+    <div class="labs">
+      <div class="lab"><span class="ch c-blue"></span><span class="n">🔵 Nuevo</span><span class="d">Acaba de escribir</span></div>
+      <div class="lab"><span class="ch c-purple"></span><span class="n">🟣 Tibio</span><span class="d">Mostrando interés</span></div>
+      <div class="lab"><span class="ch c-amber"></span><span class="n">🟡 Caliente</span><span class="d">Ya quiere, le di precio</span></div>
+      <div class="lab"><span class="ch c-orange"></span><span class="n">🟠 Por cerrar</span><span class="d">Dijo que sí</span></div>
+      <div class="lab"><span class="ch c-green"></span><span class="n">🟢 VENDIDO</span><span class="d">Pagó y se entregó ✅</span></div>
+    </div>
+  </section>
+
+  <!-- 9 SEGUIMIENTO -->
+  <section class="slide">
+    <div class="eyebrow">Paso 2 — El seguimiento</div>
+    <h2 class="quote">Todos los días abre <span class="gold">🟡 Caliente</span> y escríbele a cada uno.</h2>
+    <p class="sub">Ahí está el dinero que se pierde por no dar seguimiento. Ya quieren — solo falta cerrar.</p>
+  </section>
+
+  <!-- 10 MENSAJES -->
+  <section class="slide">
+    <div class="eyebrow">Paso 3 — Mensajes listos</div>
+    <h2>Primero pregunta,<br><span class="grad">después recomienda</span></h2>
+    <div class="bullets" style="font-size:19px;max-width:600px">
+      <div class="bl"><span class="ic">/hola</span><span>abre la conversación con preguntas</span></div>
+      <div class="bl"><span class="ic">/diagnostico</span><span>conoce su situación y qué busca</span></div>
+      <div class="bl"><span class="ic">/recomienda</span><span>el producto correcto según lo que dijo</span></div>
+      <div class="bl"><span class="ic">/triada</span><span><b class="gold">cuando busca resultados completos ⭐</b></span></div>
+    </div>
+    <p class="sub">Nunca sueltes el precio de una. Entiende qué necesita el cliente y recomiéndale lo correcto.</p>
+  </section>
+
+  <!-- 11 FLUJO -->
+  <section class="slide">
+    <div class="eyebrow">Tu día paso a paso</div>
+    <h2>El flujo completo</h2>
+    <div class="flow">
+      <div class="stp"><span class="sn">1</span><span class="tx">Llega mensaje → etiqueta <b style="color:#7BB0FF">🔵 Nuevo</b></span></div>
+      <div class="stp"><span class="sn">2</span><span class="tx">Abres con <b>/hola</b> y <b>/diagnostico</b> → <b style="color:#C4B5FD">🟣 Tibio</b></span></div>
+      <div class="stp"><span class="sn">3</span><span class="tx">Recomiendas + das precio → <b style="color:#FFB020">🟡 Caliente</b></span></div>
+      <div class="stp"><span class="sn">4</span><span class="tx">Convencido → <b style="color:#FF9500">🟠 Por cerrar</b> → usas <b>/cierre</b></span></div>
+      <div class="stp"><span class="sn">5</span><span class="tx">Pagó → <b style="color:#34C759">🟢 VENDIDO</b> + lo anotas</span></div>
+    </div>
+  </section>
+
+  <!-- 12 ANOTAR -->
+  <section class="slide">
+    <div class="eyebrow">Lo único fuera de WhatsApp</div>
+    <h2>Cuando vendes, lo anotas</h2>
+    <p class="sub">Una sola línea en una nota del teléfono:</p>
+    <div class="bullets" style="font-size:20px;max-width:520px;font-family:ui-monospace,monospace;margin-top:20px">
+      <div class="bl"><span class="ic">·</span><span>04/05 · María Tavárez · Immunocal · pagado</span></div>
+      <div class="bl"><span class="ic">·</span><span>09/05 · Pedro Luna · Triada · pagado</span></div>
+    </div>
+    <p class="sub">Eso es lo que se revisa cada quincena para pagarte tu comisión.</p>
+  </section>
+
+  <!-- 13 REGLAS -->
+  <section class="slide">
+    <div class="eyebrow">Recuerda siempre</div>
+    <h2>3 reglas de oro</h2>
+    <div class="bullets">
+      <div class="bl"><span class="ic">1.</span><span><b>Empuja la Triada</b> antes de cerrar una caja sola — te paga 2.5x más.</span></div>
+      <div class="bl"><span class="ic">2.</span><span><b>Suma un producto adicional</b> a cada venta — son $100 fáciles extra.</span></div>
+      <div class="bl"><span class="ic">3.</span><span><b>Da seguimiento diario</b> a los "Caliente" — ahí está la plata.</span></div>
+    </div>
+  </section>
+
+  <!-- 14 CIERRE -->
+  <section class="slide">
+    <div class="logo">IC</div>
+    <h1>Tu esfuerzo,<br><span class="grad">tu ingreso.</span></h1>
+    <p class="sub">No hay tope. Cuida tus clientes, empuja la triada y construye tu propio sueldo mes a mes. ¡Bienvenida al equipo! 🚀</p>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button onclick="go(-1)">‹</button>
+  <span class="count" id="count">1 / 14</span>
+  <button onclick="go(1)">›</button>
+</div>
+<div class="hint">← → para navegar</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  function show(n){
+    slides[i].classList.remove('on');
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides[i].classList.add('on');
+    const txt=(i+1)+' / '+slides.length;
+    document.getElementById('count').textContent=txt;
+    document.getElementById('pageno').textContent=txt;
+    document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+  }
+  function go(d){show(i+d);}
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' ')go(1);
+    if(e.key==='ArrowLeft')go(-1);
+  });
+  // swipe móvil
+  let x0=null;
+  document.addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(dx<0?1:-1);x0=null;});
+  show(0);
+</script>
+</body>
+</html>
